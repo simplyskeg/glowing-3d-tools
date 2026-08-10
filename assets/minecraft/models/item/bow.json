@@ -1,0 +1,27 @@
+{
+    "format_version": "1.21.11",
+    "credit": "TIXUL",
+    "parent": "minecraft:item/generated",
+    "texture_size": [64, 128],
+    "textures": {
+        "layer0": "item/bow"
+    },
+    "display": {
+        "thirdperson_righthand": {
+            "translation": [0, -6.5, 4]
+        },
+        "thirdperson_lefthand": {
+            "translation": [0, -6.5, 4]
+        },
+        "firstperson_righthand": {
+            "rotation": [10.49, 0, -3.97],
+            "translation": [2.25, -2, -1.25],
+            "scale": [0.65, 0.65, 0.65]
+        },
+        "firstperson_lefthand": {
+            "rotation": [10.49, 0, -3.97],
+            "translation": [2.25, -2, -1.25],
+            "scale": [0.65, 0.65, 0.65]
+        }
+    }
+}

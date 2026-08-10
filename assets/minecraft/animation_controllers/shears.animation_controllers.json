@@ -1,0 +1,33 @@
+{
+    "format_version": "1.19.0",
+    "animation_controllers": {
+        "controller.animation.equip_logic": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": [ "idle" ],
+                    "transitions": [
+                        { "equip": "query.on_equipped" },
+                        { "snip": "query.is_using_item" }
+                    ],
+                    "blend_transition": 0.3
+                },
+                "equip": {
+                    "animations": [ "equip" ],
+                    "transitions": [
+                        { "snip": "query.is_using_item" },
+                        { "idle": "query.anim_time >= 1" }
+                    ],
+                    "blend_transition": 0.3
+                },
+                "snip": {
+                    "animations": [ "snip" ],
+                    "transitions": [
+                        { "idle": "!query.is_using_item" }
+                    ],
+                    "blend_transition": 0.3
+                }
+            }
+        }
+    }
+}

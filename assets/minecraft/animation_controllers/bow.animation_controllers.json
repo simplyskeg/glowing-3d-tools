@@ -1,0 +1,47 @@
+{
+    "format_version": "1.19.0",
+    "animation_controllers": {
+        "controller.animation.equip_logic": {
+            "initial_state": "idle",
+            "states": {
+                "idle": {
+                    "animations": [ "idle" ],
+                    "transitions": [
+                        { "equip": "query.on_equipped" },
+                        { "snip": "query.is_using_item" }
+                    ]
+                },
+                "equip": {
+                    "animations": [ "equip" ],
+                    "transitions": [
+                        { "snip": "query.is_using_item" },
+                        { "idle": "query.anim_time >= 1" }
+                    ],
+                    "blend_transition": 0.3
+                },
+                "snip": {
+                    "animations": [ "draw" ],
+                    "transitions": [
+                        { "snip_idle": "query.anim_time >= 1" },
+                        { "shoot": "!query.is_using_item" }
+                    ],
+                    "blend_transition": 0.3
+                },
+                "snip_idle": {
+                    "animations": [ "draw_idle" ],
+                    "transitions": [
+                        { "shoot": "!query.is_using_item" }
+                    ],
+                    "blend_transition": 0.3
+                },
+                "shoot": {
+                    "animations": [ "shoot" ],
+                    "transitions": [
+                        { "snip": "query.is_using_item" },
+                        { "idle": "query.anim_time >= 0.59" }
+                    ]
+                }
+            }
+        }
+    }
+}
